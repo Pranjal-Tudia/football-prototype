@@ -1,0 +1,584 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c1220;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  touch-action: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  touch-action: none;
+}
+
+.pill {
+  position: absolute;
+  top: 18px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(10, 20, 35, 0.62);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#speed {
+  left: 20px;
+}
+
+#player {
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 44vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#goals {
+  right: 20px;
+}
+
+#touch-toggle {
+  position: absolute;
+  top: 62px;
+  right: 20px;
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(10, 20, 35, 0.62);
+  color: #ffffff;
+  font: 600 13px/1 system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: 0.04em;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#touch-toggle.on {
+  background: rgba(43, 108, 212, 0.85);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+#touch-guide {
+  display: none;
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 260px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(10, 20, 35, 0.5);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.touch-on #touch-guide {
+  display: block;
+}
+
+#banner {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  font-size: 68px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffe14d;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 190, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#banner.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#toast {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(10, 20, 35, 0.72);
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  max-width: 92vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+#power {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  width: 300px;
+  max-width: 60vw;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+#power.show {
+  opacity: 1;
+}
+
+#power-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 6px;
+}
+
+#power-bar {
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(10, 20, 35, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+}
+
+#power-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #3ddc84 0%, #ffd23f 55%, #ff4d4d 100%);
+}
+
+#curve {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+#stamina {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 190px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(10, 20, 35, 0.55);
+}
+
+#stamina-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 5px;
+  opacity: 0.85;
+}
+
+#stamina-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+#stamina-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #2bd47d, #9be15d);
+}
+
+#stamina-fill.low {
+  background: linear-gradient(90deg, #ff5a4d, #ffb347);
+}
+
+#hint {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(10, 20, 35, 0.55);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#hint .small {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Touch UI (eFootball Mobile-style controls)                                */
+/* ------------------------------------------------------------------------- */
+
+#touch-ui {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  touch-action: none;
+}
+
+#touch-ui.on {
+  display: block;
+}
+
+.joy-zone {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46%;
+  height: 74%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joy-base {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 118px;
+  height: 118px;
+  margin-left: -59px;
+  margin-top: -59px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 20, 35, 0.12) 0%, rgba(10, 20, 35, 0.42) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  pointer-events: none;
+}
+
+.joy-base.active {
+  opacity: 1;
+}
+
+.joy-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95), rgba(225, 235, 250, 0.62));
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%);
+}
+
+.touch-buttons {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "sw1 sw2 skill"
+    "sprint sprint shoot"
+    ". . shoot";
+  align-items: center;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.tbtn {
+  pointer-events: auto;
+  touch-action: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.48);
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  background: rgba(12, 22, 38, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.05s ease, background 0.05s ease;
+}
+
+.tbtn.pressed {
+  background: rgba(255, 255, 255, 0.42);
+  transform: scale(0.95);
+}
+
+.tbtn-shoot {
+  grid-area: shoot;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  font-size: 15px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 96, 96, 0.82), rgba(196, 28, 40, 0.8));
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.tbtn-sprint {
+  grid-area: sprint;
+  width: 112px;
+  height: 50px;
+  border-radius: 25px;
+  font-size: 12px;
+  background: rgba(26, 122, 80, 0.68);
+}
+
+.tbtn-skill {
+  grid-area: skill;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 10px;
+  background: rgba(108, 68, 204, 0.7);
+}
+
+.tbtn-sw {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 13px;
+  background: rgba(204, 156, 28, 0.68);
+}
+
+#tbtn-sw1 {
+  grid-area: sw1;
+}
+
+#tbtn-sw2 {
+  grid-area: sw2;
+}
+
+/* When touch controls are active, move the keyboard hint away and keep the
+   HUD clear of the thumbs. */
+body.touch-on #hint {
+  display: none;
+}
+
+body.touch-on #stamina {
+  top: 62px;
+  left: 20px;
+  right: auto;
+  bottom: auto;
+  width: 150px;
+}
+
+body.touch-on #power {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(36vw, 280px);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Responsive                                                                */
+/* ------------------------------------------------------------------------- */
+
+@media (max-width: 960px), (max-height: 560px) {
+  #hint {
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100vw - 20px);
+    padding: 6px 10px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  #hint .small {
+    font-size: 9px;
+  }
+
+  #stamina {
+    width: 130px;
+    right: 10px;
+    bottom: 92px;
+    padding: 6px 10px;
+  }
+
+  #power {
+    bottom: 104px;
+  }
+
+  body.touch-on #stamina {
+    top: 62px;
+    left: 12px;
+    right: auto;
+    bottom: auto;
+    width: 126px;
+  }
+
+  body.touch-on #power {
+    bottom: 10px;
+  }
+
+  #touch-toggle {
+    top: 64px;
+    right: 12px;
+    font-size: 12px;
+    padding: 6px 11px;
+  }
+
+  #touch-guide {
+    top: 92px;
+    max-width: 60vw;
+  }
+}
+
+@media (max-width: 640px) {
+  .pill {
+    top: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  #speed {
+    left: 10px;
+  }
+
+  #goals {
+    right: 10px;
+  }
+
+  #player {
+    max-width: 42vw;
+  }
+
+  #banner {
+    font-size: 46px;
+  }
+
+  #toast {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  #touch-toggle {
+    top: 44px;
+    right: 10px;
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  #touch-guide {
+    top: 92px;
+    max-width: 84vw;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+
+  body.touch-on #stamina {
+    top: 44px;
+    left: 10px;
+    width: 112px;
+  }
+
+  body.touch-on #power {
+    bottom: 8px;
+    width: 30vw;
+  }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  body.touch-on #power {
+    top: 140px;
+    bottom: auto;
+    width: min(62vw, 250px);
+  }
+}
+
+@media (max-height: 430px) {
+  .touch-buttons {
+    gap: 6px;
+  }
+
+  .tbtn-shoot {
+    width: 72px;
+    height: 72px;
+    font-size: 12px;
+  }
+
+  .tbtn-sprint {
+    width: 92px;
+    height: 42px;
+    font-size: 11px;
+  }
+
+  .tbtn-skill {
+    width: 48px;
+    height: 48px;
+    font-size: 9px;
+  }
+
+  .tbtn-sw {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+  }
+
+  #touch-guide {
+    display: none;
+  }
+
+  body.touch-on #power {
+    bottom: 6px;
+    width: min(30vw, 230px);
+  }
+
+  body.touch-on #power-label {
+    margin-bottom: 3px;
+  }
+
+  body.touch-on #curve {
+    margin-top: 3px;
+  }
+}

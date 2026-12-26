@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Football Prototype — 3D Realism &amp; Mobile</title>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <div id="hud">
+      <div id="speed" class="pill">0 km/h</div>
+      <div id="player" class="pill">1 · Power Striker</div>
+      <div id="goals" class="pill">Goals: 0</div>
+      <button id="touch-toggle" type="button" aria-label="Toggle touch controls">Touch UI: Off</button>
+
+      <div id="touch-guide">Left: move · SHOOT: hold to charge, drag ↔ curve · SPRINT · SKILL · 1 / 2</div>
+
+      <div id="banner"></div>
+      <div id="toast"></div>
+
+      <div id="power">
+        <div id="power-label">SHOT POWER</div>
+        <div id="power-bar"><div id="power-fill"></div></div>
+        <div id="curve">Curve: straight</div>
+      </div>
+
+      <div id="stamina">
+        <div id="stamina-label">STAMINA</div>
+        <div id="stamina-bar"><div id="stamina-fill"></div></div>
+      </div>
+
+      <div id="hint">
+        <div>WASD / Arrows: move · Shift: sprint · Space (hold): shoot · Q / E: curl left / right · F: finesse · V: stunning shot</div>
+        <div>Tab / X: skill move (Fake Shot standing · Double Touch moving · Marseille Turn while holding Q / E) · C: super cancel · 1 / 2: switch player · R: reset</div>
+        <div class="small">Gamepad: stick move · RB / RT sprint · A shoot · X / B curl · Y stunning · LB finesse · LT super cancel · R3 skill · D-pad up / down switch player · Start reset</div>
+        <div class="small">Phone / tablet: touch controls appear automatically. On PC, use the "Touch UI" button to show them.</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
